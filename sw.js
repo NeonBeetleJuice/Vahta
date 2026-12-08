@@ -1,4 +1,4 @@
-const C='vahta-v032-'+self.registration.scope;const root=new URL(self.registration.scope);const A=['index.html','manifest.json','icon.png','logo.png'].map(a=>new URL(a,root).href);const index=A[0];
+const C='vahta-v034-'+self.registration.scope;const root=new URL(self.registration.scope);const A=['index.html','manifest.json','icon.png','logo.png'].map(a=>new URL(a,root).href);const index=A[0];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname)||u.href===new URL('version.json',root).href)return;if(e.request.mode==='navigate'&&[root.pathname,new URL('index.html',root).pathname].includes(u.pathname)){e.respondWith(caches.open(C).then(c=>c.match(index)).then(r=>r||fetch(e.request)));return;}e.respondWith(caches.open(C).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});
